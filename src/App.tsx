@@ -1,15 +1,11 @@
-
-import Card from "./Components/card"
-
-import User from "./Components/User"
-
+import Dashboard from "./Components/Dashboard"
 
 
 function App() {
   return (
     <>
-      <Card/>
-      <User/>
+      <Dashboard/>
+      
     
     
     

@@ -1,45 +1,88 @@
-import Details from "./details";
 
 const User = () => {
+    const data = [
+        { id: 1, name: "ABC", username: "abc@gmail.com", email: "abc@gmail.com", phone: "9875643722", country: "India", status: "", },
+        { id: 2, name: "BCD", username: "bcd@gmail.com", email: "bcd@gmail.com", phone: "9836483838", country: "India", status: "", },
+        { id: 3, name: "CDE", username: "cde@gmail.com", email: "cde@gmail.com", phone: "0439384383", country: "India", status: "", },
+    ];
+
     return (
-        <div className="ml-14 p-5 bg-gray-100">
-        <div className="border-2 p-5 border-gray-200 bg-white rounded-2xl">
-            <h1 className=" text-2xl flex">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-6">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
-                </svg> User
-            </h1>
-            <p className="mb-5 text-gray-400 text-sm">
-                Showing 1 of 10 of 10 results
-            </p>
-            <input className="border-2 border-gray-200 text-sm p-1 pl-3 rounded-lg w-full"
-                type="text" placeholder="Search by ID, name, email or phone...." />
-            <div className="flex gap-2 mt-4">
-                  <select className="w-40 text-sm text-gray-600 border-2 border-gray-200 rounded-lg p-1" name="id" id="id">
-                    <option value="">All ID</option>
-                    <option value=" "></option>
+        <div className="ml-14 p-5 bg-gray-100 min-h-175 max-h-max">
+            <div className="border p-5 border-gray-200 bg-white rounded-2xl">
+                <h1 className=" text-2xl gap-2 flex">
+                    User
+                </h1>
+                <p className="mb-5 text-gray-400 text-sm">
+                    Showing 1 of 10 of 10 results
+                </p>
+                <input className="border border-gray-200 text-sm p-1 pl-3 rounded-lg w-full"
+                    type="text" placeholder="Search by ID, name, email or phone...." />
+                <div className="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-2 mt-4">
+                    <select className=" text-sm text-gray-600 border border-gray-200 rounded-lg p-1" name="id" id="id-filter">
+                        <option value="">All ID</option>
+                        <option value=" "></option>
                     </select>
-                <select className="w-40 text-sm text-gray-600 border-2 border-gray-200 rounded-lg p-1" name="names" id="names">
-                    <option value="">All Names</option>
-                    <option value=" "></option>
-                </select>
-                <select className="w-40 text-sm text-gray-600 border-2 border-gray-200 rounded-lg p-1" name="email" id="email">
-                    <option value="">All Email</option>
-                    <option value=" "></option>
-                </select>
-                <select className="w-40 text-sm text-gray-600 border-2 border-gray-200 rounded-lg p-1" name="phone" id="phone">
-                    <option value="">All Phone</option>
-                    <option value=" "></option>
-                </select>
-                <select className="w-40 text-sm text-gray-600 border-2 border-gray-200 rounded-lg p-1" name="rows" id="rows">
-                    <option value="10">10 rows</option>
-                    <option value="20">20 rows</option>
-                    <option value="30">30 rows</option>
-                    <option value="40">40 rows</option>
-                    <option value="50">50 rows</option>
-                </select></div>
-                <Details/>
-        </div>
+                    <select className="text-sm text-gray-600 border border-gray-200 rounded-lg p-1" name="names" id="names-filter">
+                        <option value="">All Names</option>
+                        <option value=" "></option>
+                    </select>
+                    <select className=" text-sm text-gray-600 border border-gray-200 rounded-lg p-1" name="country" id="username-filter">
+                        <option value="">All Username</option>
+                        <option value=" "></option>
+                    </select>
+                    <select className="text-sm text-gray-600 border border-gray-200 rounded-lg p-1" name="email" id="email-filter">
+                        <option value="">All Email</option>
+                        <option value=" "></option>
+                    </select>
+                    <select className="text-sm text-gray-600 border border-gray-200 rounded-lg p-1" name="phone" id="phone-filter">
+                        <option value="">All Phone</option>
+                        <option value=" "></option>
+                    </select>
+                    <select className="text-sm text-gray-600 border border-gray-200 rounded-lg p-1" name="country" id="country-filter">
+                        <option value="">All Countries</option>
+                        <option value=" "></option>
+                    </select>
+                    {/* <select className="text-sm text-gray-600 border-2 border-gray-200 rounded-lg p-1" name="country" id="country-filter">
+                        <option value="">All Countries</option>
+                        <option value=" "></option>
+                    </select> */}
+                    <select className="text-sm text-gray-600 border border-gray-200 rounded-lg p-1" name="rows" id="rows-per-page">
+                        <option value="10">10 rows</option>
+                        <option value="20">20 rows</option>
+                        <option value="30">30 rows</option>
+                        <option value="40">40 rows</option>
+                        <option value="50">50 rows</option>
+                    </select></div>
+                <div className="mt-5 border border-gray-200 rounded-xl overflow-hidden">
+                    <table className="w-full">
+                        <thead>
+                            <tr className="bg-gray-100 h-10 text-left">
+                                <th className="text-center">ID</th>
+                                <th>Name</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Country</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {data.map((item) => (
+                                <tr key={item.id} className="h-8 text-sm border-t border-t-gray-200">
+
+                                    <td className="text-center">{item.id}</td>
+                                    <td>{item.name}</td>
+                                    <td>{item.username}</td>
+                                    <td>{item.email}</td>
+                                    <td>{item.phone}</td>
+                                    <td>{item.country}</td>
+                                    <td>{item.status}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
     )
 }
