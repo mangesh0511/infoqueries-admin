@@ -4,21 +4,25 @@ const Feedback = () => {
     {
       title: "Most Flagged", value: "23477",
       icon: "https://static.thenounproject.com/png/2401645-200.png",
+      color: "bg-red-400",
       footer: "0 Last 30 days users",
     },
     {
       title: "Chronos Delta", value: "12934",
       icon: "https://static.thenounproject.com/png/2401645-200.png",
+      color: "bg-yellow-500",
       footer: "0 Last 30 days users",
     },
     {
       title: "Chronos Beta", value: "4982",
       icon: "https://static.thenounproject.com/png/2401645-200.png",
+      color: "bg-blue-400",
       footer: "0 Last 30 days users",
     },
     {
       title: "Chronos Alpha", value: "2345",
       icon: "https://static.thenounproject.com/png/2401645-200.png",
+      color: "bg-indigo-400",
       footer: "0 Last 30 days users",
     }
   ];
@@ -45,11 +49,12 @@ const Feedback = () => {
                   <p className="text-sm">{detail.title}</p>
                   <p className="text-xl font-semibold mb-2">{detail.value}</p>
                 </div>
+                <div className={`${detail.color} p-1 size-9 rounded-full flex items-center justify-center`}>
                 <img
-                  className="size-8 text-white rounded-2xl bg-cyan-500 p-1.5 "
+                  className="size-6 object-contain"
                   src={detail.icon}
-                  alt={detail.title}
-                />
+                  alt={detail.title}/>
+                </div>
               </div>
               <div className="flex gap-1 text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="size-4">

@@ -1,5 +1,16 @@
+// import { useEffect, useState } from "react";
+// import { getUserDataApi } from "../api/userdata";
 
 const User = () => {
+    // const [userData, setUserData] = useState([]);
+    // useEffect (()=>{
+    //     const getUserData = async () =>{
+    //         const res = await getUserDataApi();
+    //         setUserData(res);
+    //         console.log(res)
+    //     }
+    //     getUserData();
+    // }, []);
     const data = [
         { id: 1, name: "ABC", username: "abc@gmail.com", email: "abc@gmail.com", phone: "9875643722", country: "India", status: "", },
         { id: 2, name: "BCD", username: "bcd@gmail.com", email: "bcd@gmail.com", phone: "9836483838", country: "India", status: "", },
@@ -69,7 +80,6 @@ const User = () => {
                         <tbody>
                             {data.map((item) => (
                                 <tr key={item.id} className="h-8 text-sm border-t border-t-gray-200">
-
                                     <td className="text-center">{item.id}</td>
                                     <td>{item.name}</td>
                                     <td>{item.username}</td>
